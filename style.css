@@ -1,0 +1,284 @@
+/* style.css */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0a0a0a; /* Глубокий черный */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #f0f0f0; /* Светлый текст для контраста */
+    line-height: 1.6;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* Анимированные частицы (сердечки) на фоне */
+.heart-particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Чтобы не мешали нажимать на кнопки */
+    z-index: 0;
+    overflow: hidden;
+}
+
+.heart-particles::before,
+.heart-particles::after,
+.heart-particles .heart {
+    content: '❤️';
+    position: absolute;
+    font-size: 20px;
+    color: rgba(180, 0, 0, 0.15); /* Полупрозрачные красные */
+    animation: floatHeart 15s infinite linear;
+}
+
+/* Генерируем несколько сердечек через псевдо-элементы (для простоты) */
+.heart-particles::before { left: 10%; animation-duration: 18s; animation-delay: 0s; }
+.heart-particles::after { left: 30%; animation-duration: 22s; animation-delay: 3s; font-size: 30px; }
+
+/* Добавим еще парочку в сам HTML через CSS (можно и скриптом, но и так сойдет) */
+.heart-particles .heart:nth-child(1) { left: 70%; top: 20%; animation-duration: 20s; animation-delay: 1s; }
+.heart-particles .heart:nth-child(2) { left: 85%; top: 60%; animation-duration: 25s; animation-delay: 5s; font-size: 25px; }
+.heart-particles .heart:nth-child(3) { left: 40%; top: 80%; animation-duration: 30s; animation-delay: 2s; font-size: 35px; }
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-20vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Основной контент - поверх фона */
+.container {
+    position: relative;
+    z-index: 1;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    background-color: rgba(10, 10, 10, 0.7); /* Полупрозрачный черный, чтобы фон слегка просвечивал */
+    backdrop-filter: blur(2px); /* Эффект легкого размытия фона */
+    border-radius: 20px;
+    box-shadow: 0 0 50px rgba(255, 0, 0, 0.2);
+    border: 1px solid #330000;
+}
+
+h1, h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-weight: 300;
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-size: 2.5rem;
+    border-bottom: 2px solid #8b0000;
+    padding-bottom: 15px;
+}
+
+.red-text {
+    color: #ff4d4d; /* Ярко-красный */
+    font-weight: 700;
+    text-shadow: 0 0 10px #ff0000;
+}
+
+/* Галерея */
+.photo-gallery {
+    margin: 50px 0;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.photo-item {
+    border-radius: 15px;
+    overflow: hidden;
+    border: 3px solid #8b0000;
+    box-shadow: 0 5px 30px rgba(139, 0, 0, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    aspect-ratio: 1 / 1; /* Квадратные ячейки */
+}
+
+.photo-item:hover {
+    transform: scale(1.03);
+    box-shadow: 0 10px 40px rgba(255, 0, 0, 0.8);
+    border-color: #ff4d4d;
+}
+
+.photo-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Обрезает фото, чтобы заполнить квадрат */
+    display: block;
+}
+
+/* Текстовое сообщение */
+.message-box {
+    background: linear-gradient(145deg, #1a0000, #000000);
+    padding: 40px;
+    border-radius: 30px;
+    margin: 50px 0;
+    border-left: 10px solid #8b0000;
+    border-right: 10px solid #8b0000;
+    box-shadow: inset 0 0 30px #330000, 0 10px 30px black;
+    font-size: 1.2rem;
+}
+
+.message-box p {
+    margin-bottom: 20px;
+    text-indent: 30px; /* Красная строка */
+}
+
+.signature {
+    text-align: right;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: #ff9999;
+    text-indent: 0;
+}
+
+/* Кнопка и скрытое сообщение */
+.surprise-button {
+    display: block;
+    width: fit-content;
+    margin: 40px auto 20px;
+    padding: 18px 40px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    background-color: #8b0000;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ff0000;
+    transition: all 0.3s ease;
+    border: 2px solid #ff4d4d;
+}
+
+.surprise-button:hover {
+    background-color: #ff4d4d;
+    color: black;
+    box-shadow: 0 0 40px #ff6666;
+    transform: translateY(-3px);
+}
+
+.hidden-message {
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #2a0000;
+    border-radius: 20px;
+    text-align: center;
+    font-size: 1.5rem;
+    color: #ffb3b3;
+    border: 2px dashed #ff4d4d;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    pointer-events: none;
+}
+
+.hidden-message.show {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: all;
+}
+
+/* Адаптация для телефонов, если будешь показывать с телефона */
+@media (max-width: 600px) {
+    h1 { font-size: 1.8rem; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .message-box { padding: 20px; }
+}
+
+/* ===== Стили для модального окна (лайтбокс) ===== */
+.modal {
+    display: none; /* Скрыто по умолчанию */
+    position: fixed;
+    z-index: 1000; /* Очень высокий слой, поверх всего */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.95); /* Почти черный фон */
+    backdrop-filter: blur(5px);
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Контейнер для увеличенного изображения */
+.modal-content {
+    margin: auto;
+    display: block;
+    max-width: 90%;
+    max-height: 85vh;
+    margin-top: 5vh;
+    border: 3px solid #8b0000;
+    box-shadow: 0 0 50px rgba(255, 0, 0, 0.7);
+    border-radius: 10px;
+    animation: zoom 0.4s ease;
+}
+
+@keyframes zoom {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* Кнопка закрытия (крестик) */
+.close-modal {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: #ff4d4d;
+    font-size: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    text-shadow: 0 0 20px red;
+    line-height: 1;
+}
+
+.close-modal:hover {
+    color: white;
+    transform: scale(1.2);
+}
+
+/* Подпись под фото (можно не использовать, но пусть будет) */
+#caption {
+    margin: 15px auto;
+    display: block;
+    width: 80%;
+    max-width: 700px;
+    text-align: center;
+    color: #ffb3b3;
+    font-size: 1.2rem;
+}
+
+/* Делаем курсор на фото как указатель, чтобы было понятно, что можно нажать */
+.gallery-image {
+    cursor: pointer;
+    transition: filter 0.3s ease;
+}
+
+.gallery-image:hover {
+    filter: brightness(1.1); /* Легкое осветление при наведении */
+}
